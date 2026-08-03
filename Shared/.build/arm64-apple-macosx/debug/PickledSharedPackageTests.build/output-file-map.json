@@ -1,0 +1,12 @@
+{
+  "": {
+    "swift-dependencies": "/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledSharedPackageTests.build/primary.swiftdeps"
+  },
+  "/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledSharedPackageTests.derived/runner.swift": {
+    "dependencies": "/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledSharedPackageTests.build/runner.d",
+    "object": "/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledSharedPackageTests.build/runner.swift.o",
+    "swiftmodule": "/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledSharedPackageTests.build/runner~partial.swiftmodule",
+    "swift-dependencies": "/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledSharedPackageTests.build/runner.swiftdeps",
+    "diagnostics": "/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledSharedPackageTests.build/runner.dia"
+  }
+}

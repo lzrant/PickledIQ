@@ -1,0 +1,68 @@
+[
+  {
+    "id": "selkirk-luxx-control-air-invikta",
+    "brand": "Selkirk",
+    "model": "LUXX Control Air Invikta",
+    "averageWeightOunces": 8.1,
+    "coreMaterial": "Polypropylene honeycomb",
+    "surfaceMaterial": "Florek carbon fiber",
+    "shape": "elongated",
+    "priceTier": "pro",
+    "isCustomTemplate": false
+  },
+  {
+    "id": "joola-ben-johns-perseus-cfs-16",
+    "brand": "JOOLA",
+    "model": "Ben Johns Perseus CFS 16",
+    "averageWeightOunces": 8.0,
+    "coreMaterial": "Reactive honeycomb polymer",
+    "surfaceMaterial": "Carbon friction surface",
+    "shape": "elongated",
+    "priceTier": "pro",
+    "isCustomTemplate": false
+  },
+  {
+    "id": "paddletek-tempest-wave-pro",
+    "brand": "Paddletek",
+    "model": "Tempest Wave Pro",
+    "averageWeightOunces": 7.6,
+    "coreMaterial": "Polymer honeycomb",
+    "surfaceMaterial": "Textured graphite",
+    "shape": "standard",
+    "priceTier": "premium",
+    "isCustomTemplate": false
+  },
+  {
+    "id": "gearbox-pro-power-elongated",
+    "brand": "Gearbox",
+    "model": "Pro Power Elongated",
+    "averageWeightOunces": 8.0,
+    "coreMaterial": "SST carbon rib core",
+    "surfaceMaterial": "Toray carbon fiber",
+    "shape": "elongated",
+    "priceTier": "pro",
+    "isCustomTemplate": false
+  },
+  {
+    "id": "six-zero-double-black-diamond-control",
+    "brand": "Six Zero",
+    "model": "Double Black Diamond Control",
+    "averageWeightOunces": 8.1,
+    "coreMaterial": "Honeycomb polymer",
+    "surfaceMaterial": "Raw carbon fiber",
+    "shape": "hybrid",
+    "priceTier": "premium",
+    "isCustomTemplate": false
+  },
+  {
+    "id": "custom-paddle",
+    "brand": "Custom",
+    "model": "Custom Paddle",
+    "averageWeightOunces": 8.0,
+    "coreMaterial": "User specified",
+    "surfaceMaterial": "User specified",
+    "shape": "hybrid",
+    "priceTier": "midrange",
+    "isCustomTemplate": true
+  }
+]

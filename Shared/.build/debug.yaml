@@ -1,0 +1,123 @@
+client:
+  name: basic
+  file-system: device-agnostic
+tools: {}
+targets:
+  "PackageStructure": ["<PackageStructure>"]
+  "PickledShared-arm64-apple-macosx-debug.module": ["<PickledShared-arm64-apple-macosx-debug.module>"]
+  "PickledSharedPackageTests-arm64-apple-macosx-debug.module": ["<PickledSharedPackageTests-arm64-apple-macosx-debug.module>"]
+  "PickledSharedPackageTests-arm64-apple-macosx-debug.test": ["<PickledSharedPackageTests-arm64-apple-macosx-debug.test>"]
+  "PickledSharedTests-arm64-apple-macosx-debug.module": ["<PickledSharedTests-arm64-apple-macosx-debug.module>"]
+  "main": ["<PickledShared-arm64-apple-macosx-debug.module>"]
+  "test": ["<PickledShared-arm64-apple-macosx-debug.module>","<PickledSharedPackageTests-arm64-apple-macosx-debug.test>","<PickledSharedTests-arm64-apple-macosx-debug.module>"]
+default: "main"
+nodes:
+  "/Users/Antonio/Documents/Pickled/Shared/Sources/PickledShared/":
+    is-directory-structure: true
+    content-exclusion-patterns: [".git",".build"]
+  "/Users/Antonio/Documents/Pickled/Shared/Tests/PickledSharedTests/":
+    is-directory-structure: true
+    content-exclusion-patterns: [".git",".build"]
+commands:
+  "/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledShared.build/sources":
+    tool: write-auxiliary-file
+    inputs: ["<sources-file-list>","/Users/Antonio/Documents/Pickled/Shared/Sources/PickledShared/Models/Match.swift","/Users/Antonio/Documents/Pickled/Shared/Sources/PickledShared/Models/Paddle.swift","/Users/Antonio/Documents/Pickled/Shared/Sources/PickledShared/Models/ShotEvent.swift","/Users/Antonio/Documents/Pickled/Shared/Sources/PickledShared/Models/UserProfile.swift","/Users/Antonio/Documents/Pickled/Shared/Sources/PickledShared/Services/DUPRService.swift","/Users/Antonio/Documents/Pickled/Shared/Sources/PickledShared/Services/PaddleAnalytics.swift","/Users/Antonio/Documents/Pickled/Shared/Sources/PickledShared/Services/PaddleLibrary.swift","/Users/Antonio/Documents/Pickled/Shared/Sources/PickledShared/Services/SessionSyncMessage.swift","/Users/Antonio/Documents/Pickled/Shared/Sources/PickledShared/Services/ShotClassifier.swift","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledShared.build/DerivedSources/resource_bundle_accessor.swift"]
+    outputs: ["/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledShared.build/sources"]
+    description: "Write auxiliary file /Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledShared.build/sources"
+
+  "/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledSharedPackageTests.build/sources":
+    tool: write-auxiliary-file
+    inputs: ["<sources-file-list>","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledSharedPackageTests.derived/runner.swift"]
+    outputs: ["/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledSharedPackageTests.build/sources"]
+    description: "Write auxiliary file /Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledSharedPackageTests.build/sources"
+
+  "/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledSharedPackageTests.derived/runner.swift":
+    tool: test-entry-point-tool
+    inputs: []
+    outputs: ["/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledSharedPackageTests.derived/runner.swift"]
+
+  "/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledSharedPackageTests.product/Objects.LinkFileList":
+    tool: write-auxiliary-file
+    inputs: ["<link-file-list>","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledShared.build/DUPRService.swift.o","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledShared.build/Match.swift.o","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledShared.build/Paddle.swift.o","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledShared.build/PaddleAnalytics.swift.o","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledShared.build/PaddleLibrary.swift.o","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledShared.build/SessionSyncMessage.swift.o","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledShared.build/ShotClassifier.swift.o","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledShared.build/ShotEvent.swift.o","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledShared.build/UserProfile.swift.o","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledShared.build/resource_bundle_accessor.swift.o","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledSharedPackageTests.build/runner.swift.o","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledSharedTests.build/PaddleAnalyticsTests.swift.o"]
+    outputs: ["/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledSharedPackageTests.product/Objects.LinkFileList"]
+    description: "Write auxiliary file /Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledSharedPackageTests.product/Objects.LinkFileList"
+
+  "/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledSharedTests.build/sources":
+    tool: write-auxiliary-file
+    inputs: ["<sources-file-list>","/Users/Antonio/Documents/Pickled/Shared/Tests/PickledSharedTests/PaddleAnalyticsTests.swift"]
+    outputs: ["/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledSharedTests.build/sources"]
+    description: "Write auxiliary file /Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledSharedTests.build/sources"
+
+  "/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledShared_PickledShared.bundle/paddles.json":
+    tool: copy-tool
+    inputs: ["/Users/Antonio/Documents/Pickled/Shared/Sources/PickledShared/Data/paddles.json"]
+    outputs: ["/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledShared_PickledShared.bundle/paddles.json"]
+    description: "Copying /Users/Antonio/Documents/Pickled/Shared/Sources/PickledShared/Data/paddles.json"
+
+  "/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/swift-version--1AB21518FC5DEDBE.txt":
+    tool: write-auxiliary-file
+    inputs: ["<swift-get-version>","/Library/Developer/CommandLineTools/usr/bin/swiftc"]
+    outputs: ["/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/swift-version--1AB21518FC5DEDBE.txt"]
+    always-out-of-date: "true"
+    description: "Write auxiliary file /Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/swift-version--1AB21518FC5DEDBE.txt"
+
+  "<PickledShared-arm64-apple-macosx-debug.module>":
+    tool: phony
+    inputs: ["/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledShared.build/Match.swift.o","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledShared.build/Paddle.swift.o","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledShared.build/ShotEvent.swift.o","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledShared.build/UserProfile.swift.o","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledShared.build/DUPRService.swift.o","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledShared.build/PaddleAnalytics.swift.o","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledShared.build/PaddleLibrary.swift.o","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledShared.build/SessionSyncMessage.swift.o","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledShared.build/ShotClassifier.swift.o","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledShared.build/resource_bundle_accessor.swift.o","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/Modules/PickledShared.swiftmodule"]
+    outputs: ["<PickledShared-arm64-apple-macosx-debug.module>"]
+
+  "<PickledSharedPackageTests-arm64-apple-macosx-debug.module>":
+    tool: phony
+    inputs: ["/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledSharedPackageTests.build/runner.swift.o","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/Modules/PickledSharedPackageTests.swiftmodule"]
+    outputs: ["<PickledSharedPackageTests-arm64-apple-macosx-debug.module>"]
+
+  "<PickledSharedPackageTests-arm64-apple-macosx-debug.test>":
+    tool: phony
+    inputs: ["/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledSharedPackageTests.xctest/Contents/MacOS/PickledSharedPackageTests"]
+    outputs: ["<PickledSharedPackageTests-arm64-apple-macosx-debug.test>"]
+
+  "<PickledSharedTests-arm64-apple-macosx-debug.module>":
+    tool: phony
+    inputs: ["/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledSharedTests.build/PaddleAnalyticsTests.swift.o","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/Modules/PickledSharedTests.swiftmodule"]
+    outputs: ["<PickledSharedTests-arm64-apple-macosx-debug.module>"]
+
+  "C.PickledShared-arm64-apple-macosx-debug.module":
+    tool: shell
+    inputs: ["/Users/Antonio/Documents/Pickled/Shared/Sources/PickledShared/Models/Match.swift","/Users/Antonio/Documents/Pickled/Shared/Sources/PickledShared/Models/Paddle.swift","/Users/Antonio/Documents/Pickled/Shared/Sources/PickledShared/Models/ShotEvent.swift","/Users/Antonio/Documents/Pickled/Shared/Sources/PickledShared/Models/UserProfile.swift","/Users/Antonio/Documents/Pickled/Shared/Sources/PickledShared/Services/DUPRService.swift","/Users/Antonio/Documents/Pickled/Shared/Sources/PickledShared/Services/PaddleAnalytics.swift","/Users/Antonio/Documents/Pickled/Shared/Sources/PickledShared/Services/PaddleLibrary.swift","/Users/Antonio/Documents/Pickled/Shared/Sources/PickledShared/Services/SessionSyncMessage.swift","/Users/Antonio/Documents/Pickled/Shared/Sources/PickledShared/Services/ShotClassifier.swift","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledShared.build/DerivedSources/resource_bundle_accessor.swift","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/swift-version--1AB21518FC5DEDBE.txt","<PickledShared-arm64-apple-macosx-debug.module-resources>","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledShared.build/sources"]
+    outputs: ["/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledShared.build/Match.swift.o","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledShared.build/Paddle.swift.o","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledShared.build/ShotEvent.swift.o","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledShared.build/UserProfile.swift.o","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledShared.build/DUPRService.swift.o","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledShared.build/PaddleAnalytics.swift.o","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledShared.build/PaddleLibrary.swift.o","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledShared.build/SessionSyncMessage.swift.o","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledShared.build/ShotClassifier.swift.o","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledShared.build/resource_bundle_accessor.swift.o","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/Modules/PickledShared.swiftmodule"]
+    description: "Compiling Swift Module 'PickledShared' (10 sources)"
+    args: ["/Library/Developer/CommandLineTools/usr/bin/swiftc","-module-name","PickledShared","-emit-dependencies","-emit-module","-emit-module-path","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/Modules/PickledShared.swiftmodule","-output-file-map","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledShared.build/output-file-map.json","-parse-as-library","-incremental","-c","@/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledShared.build/sources","-I","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/Modules","-target","arm64-apple-macosx14.0","-incremental","-enable-batch-mode","-serialize-diagnostics","-index-store-path","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/index/store","-Onone","-enable-testing","-j11","-DSWIFT_PACKAGE","-DDEBUG","-DSWIFT_MODULE_RESOURCE_BUNDLE_AVAILABLE","-module-cache-path","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/ModuleCache","-parseable-output","-parse-as-library","-emit-objc-header","-emit-objc-header-path","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledShared.build/include/PickledShared-Swift.h","-swift-version","5","-I","/Library/Developer/CommandLineTools/Library/Developer/Frameworks","-L","/Library/Developer/CommandLineTools/Library/Developer/Frameworks","-plugin-path","/Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/testing","-sdk","/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk","-g","-Xcc","-isysroot","-Xcc","/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk","-Xcc","-fPIC","-Xcc","-g","-package-name","shared"]
+
+  "C.PickledSharedPackageTests-arm64-apple-macosx-debug.module":
+    tool: shell
+    inputs: ["/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledSharedPackageTests.derived/runner.swift","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/swift-version--1AB21518FC5DEDBE.txt","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/Modules/PickledSharedTests.swiftmodule","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledSharedPackageTests.build/sources"]
+    outputs: ["/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledSharedPackageTests.build/runner.swift.o","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/Modules/PickledSharedPackageTests.swiftmodule"]
+    description: "Compiling Swift Module 'PickledSharedPackageTests' (1 sources)"
+    args: ["/Library/Developer/CommandLineTools/usr/bin/swiftc","-module-name","PickledSharedPackageTests","-emit-dependencies","-emit-module","-emit-module-path","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/Modules/PickledSharedPackageTests.swiftmodule","-output-file-map","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledSharedPackageTests.build/output-file-map.json","-parse-as-library","-incremental","-c","@/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledSharedPackageTests.build/sources","-I","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/Modules","-target","arm64-apple-macosx14.0","-incremental","-enable-batch-mode","-serialize-diagnostics","-index-store-path","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/index/store","-Onone","-enable-testing","-Xfrontend","-enable-cross-import-overlays","-j11","-DSWIFT_PACKAGE","-DDEBUG","-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE","-module-cache-path","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/ModuleCache","-parseable-output","-parse-as-library","-emit-objc-header","-emit-objc-header-path","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledSharedPackageTests.build/include/PickledSharedPackageTests-Swift.h","-I","/Library/Developer/CommandLineTools/Library/Developer/Frameworks","-L","/Library/Developer/CommandLineTools/Library/Developer/Frameworks","-plugin-path","/Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/testing","-sdk","/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk","-g","-Xcc","-isysroot","-Xcc","/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk","-Xcc","-fPIC","-Xcc","-g","-package-name","shared"]
+
+  "C.PickledSharedPackageTests-arm64-apple-macosx-debug.test":
+    tool: shell
+    inputs: ["/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledShared.build/DUPRService.swift.o","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledShared.build/Match.swift.o","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledShared.build/Paddle.swift.o","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledShared.build/PaddleAnalytics.swift.o","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledShared.build/PaddleLibrary.swift.o","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledShared.build/SessionSyncMessage.swift.o","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledShared.build/ShotClassifier.swift.o","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledShared.build/ShotEvent.swift.o","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledShared.build/UserProfile.swift.o","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledShared.build/resource_bundle_accessor.swift.o","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledSharedPackageTests.build/runner.swift.o","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledSharedTests.build/PaddleAnalyticsTests.swift.o","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledSharedPackageTests.product/Objects.LinkFileList"]
+    outputs: ["/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledSharedPackageTests.xctest/Contents/MacOS/PickledSharedPackageTests"]
+    description: "Linking ./.build/arm64-apple-macosx/debug/PickledSharedPackageTests.xctest/Contents/MacOS/PickledSharedPackageTests"
+    args: ["/Library/Developer/CommandLineTools/usr/bin/swiftc","-L","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug","-o","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledSharedPackageTests.xctest/Contents/MacOS/PickledSharedPackageTests","-module-name","PickledSharedPackageTests","-Xlinker","-no_warn_duplicate_libraries","-Xlinker","-bundle","-Xlinker","-rpath","-Xlinker","@loader_path/../../../","@/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledSharedPackageTests.product/Objects.LinkFileList","-Xlinker","-rpath","-Xlinker","/Library/Developer/CommandLineTools/usr/lib/swift-6.2/macosx","-target","arm64-apple-macosx14.0","-Xlinker","-add_ast_path","-Xlinker","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/Modules/PickledShared.swiftmodule","-Xlinker","-add_ast_path","-Xlinker","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/Modules/PickledSharedPackageTests.swiftmodule","-Xlinker","-add_ast_path","-Xlinker","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/Modules/PickledSharedTests.swiftmodule","-I","/Library/Developer/CommandLineTools/Library/Developer/Frameworks","-L","/Library/Developer/CommandLineTools/Library/Developer/Frameworks","-plugin-path","/Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/testing","-sdk","/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk","-g"]
+
+  "C.PickledSharedTests-arm64-apple-macosx-debug.module":
+    tool: shell
+    inputs: ["/Users/Antonio/Documents/Pickled/Shared/Tests/PickledSharedTests/PaddleAnalyticsTests.swift","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/swift-version--1AB21518FC5DEDBE.txt","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/Modules/PickledShared.swiftmodule","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledSharedTests.build/sources"]
+    outputs: ["/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledSharedTests.build/PaddleAnalyticsTests.swift.o","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/Modules/PickledSharedTests.swiftmodule"]
+    description: "Compiling Swift Module 'PickledSharedTests' (1 sources)"
+    args: ["/Library/Developer/CommandLineTools/usr/bin/swiftc","-module-name","PickledSharedTests","-emit-dependencies","-emit-module","-emit-module-path","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/Modules/PickledSharedTests.swiftmodule","-output-file-map","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledSharedTests.build/output-file-map.json","-parse-as-library","-incremental","-c","@/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledSharedTests.build/sources","-I","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/Modules","-target","arm64-apple-macosx14.0","-incremental","-enable-batch-mode","-serialize-diagnostics","-index-store-path","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/index/store","-Onone","-enable-testing","-Xfrontend","-enable-cross-import-overlays","-j11","-DSWIFT_PACKAGE","-DDEBUG","-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE","-module-cache-path","/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/ModuleCache","-parseable-output","-parse-as-library","-swift-version","5","-I","/Library/Developer/CommandLineTools/Library/Developer/Frameworks","-L","/Library/Developer/CommandLineTools/Library/Developer/Frameworks","-plugin-path","/Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/testing","-sdk","/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk","-g","-Xcc","-isysroot","-Xcc","/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk","-Xcc","-fPIC","-Xcc","-g","-package-name","shared"]
+
+  "PackageStructure":
+    tool: package-structure-tool
+    inputs: ["/Users/Antonio/Documents/Pickled/Shared/Sources/PickledShared/","/Users/Antonio/Documents/Pickled/Shared/Tests/PickledSharedTests/","/Users/Antonio/Documents/Pickled/Shared/Package.swift","/Users/Antonio/Documents/Pickled/Shared/Package.resolved"]
+    outputs: ["<PackageStructure>"]
+    description: "Planning build"
+    allow-missing-inputs: true
+
+  "PickledShared-arm64-apple-macosx-debug.module-resources":
+    tool: phony
+    inputs: ["/Users/Antonio/Documents/Pickled/Shared/.build/arm64-apple-macosx/debug/PickledShared_PickledShared.bundle/paddles.json"]
+    outputs: ["<PickledShared-arm64-apple-macosx-debug.module-resources>"]
+

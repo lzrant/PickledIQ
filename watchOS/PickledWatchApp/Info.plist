@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleDisplayName</key>
+  <string>PaddleIQ</string>
+  <key>CFBundleShortVersionString</key>
+  <string>1.0</string>
+  <key>CFBundleVersion</key>
+  <string>1</string>
+  <key>NSHealthShareUsageDescription</key>
+  <string>PaddleIQ starts pickleball workouts so sessions appear in Apple Health and Fitness.</string>
+  <key>NSHealthUpdateUsageDescription</key>
+  <string>PaddleIQ saves pickleball workouts recorded from Apple Watch.</string>
+  <key>WKBackgroundModes</key>
+  <array>
+    <string>workout-processing</string>
+  </array>
+</dict>
+</plist>
