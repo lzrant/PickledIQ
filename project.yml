@@ -1,6 +1,6 @@
 name: PaddleIQ
 options:
-  bundleIdPrefix: com.example
+  bundleIdPrefix: com.antonio
   deploymentTarget:
     iOS: "17.0"
     watchOS: "10.0"
@@ -19,11 +19,11 @@ targets:
       - target: PickledWatchApp
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.example.PaddleIQ
+        PRODUCT_BUNDLE_IDENTIFIER: com.antonio.PaddleIQ
         INFOPLIST_FILE: iOS/PickledApp/Info.plist
         CODE_SIGN_ENTITLEMENTS: iOS/PickledApp/PickledApp.entitlements
   PickledWatchApp:
-    type: application.watchapp2
+    type: application
     platform: watchOS
     deploymentTarget: "10.0"
     sources:
@@ -32,6 +32,6 @@ targets:
       - package: PickledShared
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.example.PaddleIQ.watchkitapp
+        PRODUCT_BUNDLE_IDENTIFIER: com.antonio.PaddleIQ.watchkitapp
         INFOPLIST_FILE: watchOS/PickledWatchApp/Info.plist
         CODE_SIGN_ENTITLEMENTS: watchOS/PickledWatchApp/PickledWatchApp.entitlements

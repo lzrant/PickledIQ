@@ -250,7 +250,7 @@
 			);
 			productName = PickledWatchApp;
 			productReference = E303749ADFBCD718A9DAB804 /* PickledWatchApp.app */;
-			productType = "com.apple.product-type.application.watchapp2";
+			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
 
