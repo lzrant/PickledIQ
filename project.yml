@@ -19,6 +19,12 @@ targets:
       - iOS/PickledApp
     dependencies:
       - package: PickledShared
+      - package: Firebase
+        product: FirebaseCore
+      - package: Firebase
+        product: FirebaseAuth
+      - package: Firebase
+        product: FirebaseFunctions
       - target: PickledWatchApp
     settings:
       base:

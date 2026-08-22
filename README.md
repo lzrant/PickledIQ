@@ -30,6 +30,10 @@ Manual setup is also straightforward:
    - Watch target: HealthKit, Workout Processing, WatchConnectivity.
 6. Replace the placeholder bundle/team IDs with your Apple Developer account settings.
 
+## Firebase Setup
+
+Replace the placeholder `paddleiq-dev` project alias in `.firebaserc` with your real Firebase project ID before running Firebase emulators or deploys.
+
 ## Current App Surface
 
 - Paddle library and personal bag with bundled real-world paddle examples plus a custom paddle template.
