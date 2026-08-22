@@ -7,6 +7,9 @@ options:
 packages:
   PickledShared:
     path: Shared
+  Firebase:
+    url: https://github.com/firebase/firebase-ios-sdk.git
+    from: 11.0.0
 targets:
   PickledApp:
     type: application
