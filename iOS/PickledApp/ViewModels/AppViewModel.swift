@@ -11,16 +11,23 @@ final class AppViewModel: ObservableObject {
     @Published var profile: UserProfile
 
     private let libraryProvider: PaddleLibraryProviding
+    private let connectivity = PhoneConnectivityController()
     private let analytics = PaddleAnalyticsEngine()
+    private var connectivityTask: Task<Void, Never>?
 
     init(libraryProvider: PaddleLibraryProviding = BundledPaddleLibraryProvider()) {
         self.libraryProvider = libraryProvider
         self.profile = UserProfile(username: "antonio", displayName: "Antonio")
         seedDemoState()
+        observeWatchMessages()
 
         Task {
             await loadPaddleLibrary()
         }
+    }
+
+    deinit {
+        connectivityTask?.cancel()
     }
 
     var bestPaddle: PaddleBagItem? {
@@ -30,6 +37,32 @@ final class AppViewModel: ObservableObject {
 
     var paddlePerformance: [PaddlePerformance] {
         analytics.performance(matches: matches)
+    }
+
+    var totalTrackedShots: Int {
+        matches.reduce(0) { $0 + $1.shotEvents.count }
+    }
+
+    var totalWorkoutDuration: TimeInterval {
+        matches.reduce(0) { total, match in
+            total + (match.workoutHealthSummary?.activeDuration ?? match.duration)
+        }
+    }
+
+    var totalEstimatedActiveEnergy: Double {
+        matches.reduce(0) { $0 + ($1.workoutHealthSummary?.estimatedActiveEnergyKilocalories ?? 0) }
+    }
+
+    var averageSwingPower: Double {
+        let events = matches.flatMap(\.shotEvents)
+        guard !events.isEmpty else { return 0 }
+        return events.map(\.powerScore).reduce(0, +) / Double(events.count)
+    }
+
+    var averageSwingConsistency: Double {
+        let events = matches.flatMap(\.shotEvents)
+        guard !events.isEmpty else { return 0 }
+        return events.map(\.consistencyScore).reduce(0, +) / Double(events.count)
     }
 
     func addToBag(_ model: PaddleModel) {
@@ -48,6 +81,43 @@ final class AppViewModel: ObservableObject {
             duration: 45 * 60
         )
         matches.insert(match, at: 0)
+    }
+
+    private func observeWatchMessages() {
+        connectivityTask = Task { [weak self, connectivity] in
+            for await message in connectivity.$latestMessage.values.compactMap({ $0 }) {
+                await self?.apply(message)
+            }
+        }
+    }
+
+    private func apply(_ message: SessionSyncMessage) {
+        switch message {
+        case .matchStarted(let match):
+            upsert(match)
+        case .scoreUpdated(let matchID, let score):
+            updateMatch(matchID) { $0.score = score }
+        case .shotDetected(let event):
+            updateMatch(event.matchID) { match in
+                guard !match.shotEvents.contains(where: { $0.id == event.id }) else { return }
+                match.shotEvents.append(event)
+            }
+        case .matchEnded(let match):
+            upsert(match)
+        }
+    }
+
+    private func upsert(_ match: Match) {
+        if let index = matches.firstIndex(where: { $0.id == match.id }) {
+            matches[index] = match
+        } else {
+            matches.insert(match, at: 0)
+        }
+    }
+
+    private func updateMatch(_ matchID: UUID?, change: (inout Match) -> Void) {
+        guard let matchID, let index = matches.firstIndex(where: { $0.id == matchID }) else { return }
+        change(&matches[index])
     }
 
     private func loadPaddleLibrary() async {
@@ -73,7 +143,13 @@ final class AppViewModel: ObservableObject {
                 paddleBagItemID: first.id,
                 location: "Riverside Courts",
                 duration: 38 * 60,
-                shotEvents: demoShots(paddleID: first.id, count: 42)
+                shotEvents: demoShots(paddleID: first.id, count: 42),
+                workoutHealthSummary: WorkoutHealthSummary(
+                    activeDuration: 38 * 60,
+                    estimatedActiveEnergyKilocalories: 278,
+                    averageHeartRate: 132,
+                    peakHeartRate: 161
+                )
             ),
             Match(
                 date: .now.addingTimeInterval(-172_800),
@@ -84,7 +160,13 @@ final class AppViewModel: ObservableObject {
                 paddleBagItemID: second.id,
                 location: "Downtown Rec",
                 duration: 31 * 60,
-                shotEvents: demoShots(paddleID: second.id, count: 29)
+                shotEvents: demoShots(paddleID: second.id, count: 29),
+                workoutHealthSummary: WorkoutHealthSummary(
+                    activeDuration: 31 * 60,
+                    estimatedActiveEnergyKilocalories: 227,
+                    averageHeartRate: 126,
+                    peakHeartRate: 153
+                )
             )
         ]
 

@@ -21,6 +21,15 @@ final class PhoneConnectivityController: NSObject, ObservableObject, WCSessionDe
     }
 
     func session(_ session: WCSession, didReceiveMessageData messageData: Data) {
+        receive(messageData)
+    }
+
+    func session(_ session: WCSession, didReceiveApplicationContext applicationContext: [String: Any]) {
+        guard let messageData = applicationContext["lastMessage"] as? Data else { return }
+        receive(messageData)
+    }
+
+    private func receive(_ messageData: Data) {
         guard let message = try? JSONDecoder.pickled.decode(SessionSyncMessage.self, from: messageData) else { return }
         DispatchQueue.main.async {
             self.latestMessage = message

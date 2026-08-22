@@ -52,6 +52,25 @@ public struct GameScore: Identifiable, Codable, Hashable, Sendable {
     }
 }
 
+public struct WorkoutHealthSummary: Codable, Hashable, Sendable {
+    public var activeDuration: TimeInterval
+    public var estimatedActiveEnergyKilocalories: Double
+    public var averageHeartRate: Double?
+    public var peakHeartRate: Double?
+
+    public init(
+        activeDuration: TimeInterval = 0,
+        estimatedActiveEnergyKilocalories: Double = 0,
+        averageHeartRate: Double? = nil,
+        peakHeartRate: Double? = nil
+    ) {
+        self.activeDuration = activeDuration
+        self.estimatedActiveEnergyKilocalories = estimatedActiveEnergyKilocalories
+        self.averageHeartRate = averageHeartRate
+        self.peakHeartRate = peakHeartRate
+    }
+}
+
 public struct Match: Identifiable, Codable, Hashable, Sendable {
     public let id: UUID
     public var date: Date
@@ -63,6 +82,7 @@ public struct Match: Identifiable, Codable, Hashable, Sendable {
     public var location: String?
     public var duration: TimeInterval
     public var shotEvents: [ShotEvent]
+    public var workoutHealthSummary: WorkoutHealthSummary?
     public var duprEligible: Bool
 
     public init(
@@ -76,6 +96,7 @@ public struct Match: Identifiable, Codable, Hashable, Sendable {
         location: String? = nil,
         duration: TimeInterval = 0,
         shotEvents: [ShotEvent] = [],
+        workoutHealthSummary: WorkoutHealthSummary? = nil,
         duprEligible: Bool = false
     ) {
         self.id = id
@@ -88,6 +109,7 @@ public struct Match: Identifiable, Codable, Hashable, Sendable {
         self.location = location
         self.duration = duration
         self.shotEvents = shotEvents
+        self.workoutHealthSummary = workoutHealthSummary
         self.duprEligible = duprEligible
     }
 }

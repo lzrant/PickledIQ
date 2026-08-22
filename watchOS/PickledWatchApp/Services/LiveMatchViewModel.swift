@@ -25,9 +25,13 @@ final class LiveMatchViewModel: ObservableObject {
         connectivity.send(.matchStarted(newMatch))
         motionPipeline.start(paddleID: paddleID) { [weak self] event in
             Task { @MainActor in
-                self?.shotCount += 1
-                self?.latestShot = event.type
-                self?.connectivity.send(.shotDetected(event))
+                guard let self else { return }
+                var trackedEvent = event
+                trackedEvent.matchID = self.match?.id
+                self.shotCount += 1
+                self.latestShot = trackedEvent.type
+                self.match?.shotEvents.append(trackedEvent)
+                self.connectivity.send(.shotDetected(trackedEvent))
             }
         }
     }
@@ -36,9 +40,11 @@ final class LiveMatchViewModel: ObservableObject {
         guard var match else { return }
         isRunning = false
         motionPipeline.stop()
-        workout.stop()
+        let workoutSummary = workout.stop()
         match.score = score
         match.outcome = score.ourPoints == score.theirPoints ? .draw : (score.ourPoints > score.theirPoints ? .win : .loss)
+        match.duration = workoutSummary.activeDuration
+        match.workoutHealthSummary = workoutSummary
         connectivity.send(.matchEnded(match))
         self.match = nil
     }
