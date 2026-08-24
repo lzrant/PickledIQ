@@ -11,12 +11,17 @@ final class AppViewModel: ObservableObject {
     @Published var profile: UserProfile
 
     private let libraryProvider: PaddleLibraryProviding
+    private let syncClient: any MatchSyncing
     private let connectivity = PhoneConnectivityController()
     private let analytics = PaddleAnalyticsEngine()
     private var connectivityTask: Task<Void, Never>?
 
-    init(libraryProvider: PaddleLibraryProviding = BundledPaddleLibraryProvider()) {
+    init(
+        libraryProvider: PaddleLibraryProviding = BundledPaddleLibraryProvider(),
+        syncClient: any MatchSyncing = FirebaseSyncClient()
+    ) {
         self.libraryProvider = libraryProvider
+        self.syncClient = syncClient
         self.profile = UserProfile(username: "antonio", displayName: "Antonio")
         seedDemoState()
         observeWatchMessages()
@@ -81,6 +86,7 @@ final class AppViewModel: ObservableObject {
             duration: 45 * 60
         )
         matches.insert(match, at: 0)
+        sync(match)
     }
 
     private func observeWatchMessages() {
@@ -91,7 +97,7 @@ final class AppViewModel: ObservableObject {
         }
     }
 
-    private func apply(_ message: SessionSyncMessage) {
+    func apply(_ message: SessionSyncMessage) {
         switch message {
         case .matchStarted(let match):
             upsert(match)
@@ -104,6 +110,7 @@ final class AppViewModel: ObservableObject {
             }
         case .matchEnded(let match):
             upsert(match)
+            sync(match)
         }
     }
 
@@ -118,6 +125,17 @@ final class AppViewModel: ObservableObject {
     private func updateMatch(_ matchID: UUID?, change: (inout Match) -> Void) {
         guard let matchID, let index = matches.firstIndex(where: { $0.id == matchID }) else { return }
         change(&matches[index])
+    }
+
+    private func sync(_ match: Match) {
+        let userID = profile.id
+        Task { [syncClient] in
+            do {
+                try await syncClient.push(match: match, userID: userID)
+            } catch {
+                print("AppViewModel: match \(match.id) remains local; Firebase sync failed. \(error.localizedDescription)")
+            }
+        }
     }
 
     private func loadPaddleLibrary() async {

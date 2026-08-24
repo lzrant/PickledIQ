@@ -31,6 +31,19 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.antonio.PaddleIQ
         INFOPLIST_FILE: iOS/PickledApp/Info.plist
         CODE_SIGN_ENTITLEMENTS: iOS/PickledApp/PickledApp.entitlements
+  PickledAppTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - iOS/PickledAppTests
+    dependencies:
+      - target: PickledApp
+      - package: PickledShared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.antonio.PaddleIQTests
+        GENERATE_INFOPLIST_FILE: YES
   PickledWatchApp:
     type: application
     platform: watchOS
